@@ -39,6 +39,30 @@
         "date": "2026-05-05",
         "price": 59990,
         "status": "SCHEDULED"
+    },
+    {
+        "id": 6,
+        "name": "Festival de Música Electrónica 2026",
+        "description": "Descripción del evento 6",
+        "date": "2026-06-06",
+        "price": 69990,
+        "status": "ONGOING"
+    },
+    {
+        "id": 7,
+        "name": "Festival de Música Clásica 2026",
+        "description": "Descripción del evento 7",
+        "date": "2026-07-07",
+        "price": 79990,
+        "status": "COMPLETED"
+    },
+    {
+        "id": 8,
+        "name": "Festival de Música Latina 2026",
+        "description": "Descripción del evento 8",
+        "date": "2026-08-08",
+        "price": 89990,
+        "status": "CANCELLED"
     }
     
 ]

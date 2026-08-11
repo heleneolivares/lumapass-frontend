@@ -1,0 +1,427 @@
+/* ==========================================================================
+   LumaPass — Design System
+   Style direction: experimental / brutalist structure with "liquid" accents.
+   Mobile-first, fluid typography, no external assets or fonts.
+   ========================================================================== */
+
+/* --- Design tokens ------------------------------------------------------ */
+:root {
+    color-scheme: dark;
+
+    /* Palette */
+    --bg: #08080c;
+    --bg-elevated: #101018;
+    --surface: rgba(255, 255, 255, 0.05);
+    --surface-border: rgba(255, 255, 255, 0.85);
+    --text: #f3f1ea;
+    --text-muted: #a6a4ad;
+
+    --accent: #8b5cf6;
+    --accent-2: #ff3d7f;
+    --accent-3: #00e5ff;
+    --danger: #ff4d5e;
+
+    --status-scheduled: #00e5ff;
+    --status-ongoing: #7dff8f;
+    --status-completed: #a6a4ad;
+    --status-cancelled: #ff4d5e;
+
+    /* Spacing scale */
+    --space-1: 0.25rem;
+    --space-2: 0.5rem;
+    --space-3: 1rem;
+    --space-4: 1.5rem;
+    --space-5: 2.5rem;
+    --space-6: 4rem;
+
+    /* Shape */
+    --border-w: 2px;
+    --radius-hard: 2px;
+    --radius-liquid: 60% 40% 30% 70% / 60% 30% 70% 40%;
+    --radius-pill: 999px;
+
+    /* Type */
+    --font-display: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Liberation Mono", monospace;
+    --font-body: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+
+    /* Motion */
+    --transition-fast: 150ms ease;
+    --transition-med: 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* --- Reset ---------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
+body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+    position: relative;
+}
+
+h1, h2, h3, p {
+    margin: 0;
+}
+
+button, input {
+    font: inherit;
+    color: inherit;
+}
+
+/* Accessible focus ring everywhere, brutalist thick outline */
+:focus-visible {
+    outline: 3px solid var(--accent-3);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--accent);
+    color: var(--text);
+}
+
+/* --- Liquid background blobs ---------------------------------------------
+   Fixed, decorative, blurred gradients behind all content.
+   -------------------------------------------------------------------------- */
+body::before,
+body::after {
+    content: "";
+    position: fixed;
+    z-index: -1;
+    filter: blur(70px);
+    opacity: 0.55;
+    border-radius: var(--radius-liquid);
+    pointer-events: none;
+}
+
+body::before {
+    top: -15vh;
+    left: -10vw;
+    width: min(60vw, 620px);
+    height: min(60vw, 620px);
+    background: radial-gradient(circle at 30% 30%, var(--accent), transparent 70%);
+    animation: drift-a 22s ease-in-out infinite alternate;
+}
+
+body::after {
+    bottom: -20vh;
+    right: -12vw;
+    width: min(55vw, 560px);
+    height: min(55vw, 560px);
+    background: radial-gradient(circle at 70% 70%, var(--accent-3), transparent 70%);
+    animation: drift-b 26s ease-in-out infinite alternate;
+}
+
+@keyframes drift-a {
+    to { transform: translate(6vw, 8vh) scale(1.08); }
+}
+
+@keyframes drift-b {
+    to { transform: translate(-6vw, -6vh) scale(1.1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+    }
+}
+
+/* --- Page shell ------------------------------------------------------------ */
+#app {
+    max-width: 72rem;
+    margin-inline: auto;
+    padding: var(--space-4) var(--space-3) var(--space-6);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-5);
+}
+
+/* Header block (first anonymous <div> rendered by main.ts) */
+#app > div:first-child {
+    border-bottom: var(--border-w) solid var(--surface-border);
+    padding-bottom: var(--space-4);
+}
+
+#app > div:first-child h1 {
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    font-size: clamp(2.25rem, 5vw + 1rem, 4rem);
+    line-height: 1;
+    background: linear-gradient(120deg, var(--text) 30%, var(--accent) 70%, var(--accent-3));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+#app > div:first-child p {
+    margin-top: var(--space-2);
+    color: var(--text-muted);
+    font-size: clamp(0.95rem, 0.5vw + 0.85rem, 1.1rem);
+}
+
+/* --- Events grid ------------------------------------------------------------ */
+#events-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17.5rem), 1fr));
+    gap: var(--space-4);
+}
+
+/* --- Event card -------------------------------------------------------------
+   Brutalist frame + liquid glass fill.
+   -------------------------------------------------------------------------- */
+.event-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    padding: var(--space-4);
+    background: var(--surface);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: var(--border-w) solid var(--surface-border);
+    border-radius: var(--radius-hard);
+    transition: transform var(--transition-med), border-color var(--transition-med), box-shadow var(--transition-med);
+}
+
+.event-card:hover,
+.event-card:focus-within {
+    transform: translateY(-4px);
+    border-color: var(--accent-3);
+    box-shadow: 0 0 0 1px var(--accent-3), 0 20px 40px -20px rgba(0, 229, 255, 0.35);
+}
+
+.event-card h2 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    line-height: 1.25;
+}
+
+.event-card p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+/* Status pill — deliberately organic/liquid against the card's hard edges */
+.status {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    border: 1px solid currentColor;
+}
+
+.status::before {
+    content: "";
+    width: 0.45em;
+    height: 0.45em;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status.scheduled { color: var(--status-scheduled); }
+.status.ongoing { color: var(--status-ongoing); }
+.status.completed { color: var(--status-completed); }
+.status.cancelled { color: var(--status-cancelled); }
+
+/* --- Buttons ----------------------------------------------------------------- */
+.btn-reservar,
+#reserva-form button[type="submit"] {
+    margin-top: var(--space-2);
+    padding: var(--space-2) var(--space-4);
+    background: var(--accent);
+    color: var(--text);
+    border: var(--border-w) solid var(--text);
+    border-radius: var(--radius-hard);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 0.85rem;
+    cursor: pointer;
+    transition: background var(--transition-fast), color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn-reservar:hover,
+#reserva-form button[type="submit"]:hover {
+    background: var(--text);
+    color: var(--bg);
+}
+
+.btn-reservar:active,
+#reserva-form button[type="submit"]:active {
+    transform: scale(0.97);
+}
+
+.btn-reservar:disabled {
+    background: transparent;
+    color: var(--text-muted);
+    border-color: var(--text-muted);
+    cursor: not-allowed;
+    pointer-events: none;
+}
+
+/* --- Loading / feedback states ------------------------------------------------ */
+.loading {
+    grid-column: 1 / -1;
+    padding: var(--space-5) 0;
+    text-align: center;
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    animation: pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    50% { opacity: 0.35; }
+}
+
+.alerta-error {
+    grid-column: 1 / -1;
+    padding: var(--space-4);
+    border: var(--border-w) solid var(--danger);
+    border-radius: var(--radius-hard);
+    background: rgba(255, 77, 94, 0.08);
+}
+
+.alerta-error p {
+    color: var(--text);
+    font-weight: 600;
+}
+
+.alerta-error small {
+    color: var(--text-muted);
+}
+
+/* --- Reservation panel --------------------------------------------------------- */
+/* Modal nativo: se sobrepone a las cards en vez de empujar el layout */
+#reserva-section {
+    position: relative;
+    padding: var(--space-5) var(--space-4) var(--space-4);
+    width: min(92vw, 28rem);
+    max-height: min(85vh, 40rem);
+    background: var(--bg-elevated);
+    color: var(--text);
+    border: var(--border-w) solid var(--surface-border);
+    border-top: 6px solid var(--accent-2);
+    border-radius: var(--radius-hard);
+    animation: modal-in var(--transition-med);
+}
+
+#reserva-section::backdrop {
+    background: rgba(5, 5, 8, 0.72);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+}
+
+@keyframes modal-in {
+    from { opacity: 0; transform: translateY(0.75rem) scale(0.98); }
+    to { opacity: 1; transform: none; }
+}
+
+#reserva-cerrar {
+    position: absolute;
+    top: var(--space-3);
+    right: var(--space-3);
+    width: 2rem;
+    height: 2rem;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    color: var(--text-muted);
+    border: var(--border-w) solid var(--surface-border);
+    border-radius: var(--radius-pill);
+    cursor: pointer;
+    transition: color var(--transition-fast), border-color var(--transition-fast);
+}
+
+#reserva-cerrar:hover {
+    color: var(--text);
+    border-color: var(--accent-3);
+}
+
+#reserva-section h2 {
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: var(--space-3);
+    padding-right: var(--space-5);
+}
+
+#reserva-evento-nombre {
+    color: var(--accent-3);
+}
+
+#reserva-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    max-width: 26rem;
+}
+
+#reserva-form input {
+    padding: var(--space-2) var(--space-3);
+    background: var(--surface);
+    color: var(--text);
+    border: var(--border-w) solid var(--surface-border);
+    border-radius: var(--radius-hard);
+}
+
+#reserva-form input::placeholder {
+    color: var(--text-muted);
+}
+
+#bloque-error {
+    min-height: 1.2em;
+    margin: 0;
+    color: var(--danger);
+    font-size: 0.85rem;
+}
+
+#reserva-confirmacion {
+    margin: 0;
+    color: var(--status-ongoing);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+#reserva-confirmacion:not(:empty) {
+    padding-top: var(--space-3);
+    margin-top: var(--space-2);
+    border-top: 1px dashed var(--surface-border);
+}
+
+/* --- Responsive tuning ---------------------------------------------------------- */
+@media (min-width: 40rem) {
+    #app {
+        padding-inline: var(--space-5);
+    }
+}
+
+@media (min-width: 64rem) {
+    #events-container {
+        grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    }
+}

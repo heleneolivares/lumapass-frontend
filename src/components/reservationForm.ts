@@ -1,6 +1,7 @@
 export function generateReservationForm(): string {
     return `
-        <section id="reserva-section" hidden>
+        <dialog id="reserva-section">
+            <button type="button" id="reserva-cerrar" aria-label="Cerrar formulario de reserva">✕</button>
             <h2>Reservar: <span id="reserva-evento-nombre"></span></h2>
             <form id="reserva-form">
                 <input type="text" id="txt-nombre" placeholder="Tu nombre" />
@@ -8,6 +9,7 @@ export function generateReservationForm(): string {
                 <p id="bloque-error"></p>
                 <button type="submit">Confirmar reserva</button>
             </form>
-        </section>
+            <p id="reserva-confirmacion"></p>
+        </dialog>
     `;
 }

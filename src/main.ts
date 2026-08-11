@@ -50,7 +50,7 @@ async function loadEvents(): Promise<void> {
     eventsContainer.addEventListener('click', (domEvent: MouseEvent) => {
         const target = domEvent.target as HTMLElement;
         const button = target.closest('.btn-reservar') as HTMLButtonElement | null;
-        if (!button) return;
+        if (!button || button.disabled) return;
 
         const eventId = button.dataset.eventId;
         const eventName = button.dataset.eventName;
@@ -59,19 +59,28 @@ async function loadEvents(): Promise<void> {
         selectedEventId = Number(eventId);
         selectedEventName = eventName;
 
-        const section = document.getElementById('reserva-section');
+        const section = document.getElementById('reserva-section') as HTMLDialogElement | null;
         const nameSpan = document.getElementById('reserva-evento-nombre');
+        const errorBlock = document.getElementById('bloque-error');
+        const confirmBlock = document.getElementById('reserva-confirmacion');
         if (section && nameSpan) {
             nameSpan.textContent = selectedEventName;
-            section.hidden = false;
-            section.scrollIntoView({ behavior: 'smooth' });
+            if (errorBlock) errorBlock.textContent = '';
+            if (confirmBlock) confirmBlock.textContent = '';
+            section.showModal();
         }
     });
 }
 
 function setupReservationForm(): void {
     const reservationForm = document.getElementById('reserva-form') as HTMLFormElement | null;
+    const dialog = document.getElementById('reserva-section') as HTMLDialogElement | null;
+    const closeButton = document.getElementById('reserva-cerrar') as HTMLButtonElement | null;
     if (!reservationForm) return;
+
+    if (closeButton && dialog) {
+        closeButton.addEventListener('click', () => dialog.close());
+    }
 
     reservationForm.addEventListener('submit', (submitEvent: SubmitEvent) => {
         submitEvent.preventDefault();
@@ -106,11 +115,17 @@ function setupReservationForm(): void {
 
         console.log('Reserva creada:', ticket);
 
+        const confirmBlock = document.getElementById('reserva-confirmacion');
+        if (confirmBlock) {
+            confirmBlock.textContent = `¡Reserva confirmada para ${nameValue}! (${quantityValue} entrada(s) para ${selectedEventName}).`;
+        }
+
         reservationForm.reset();
-        const section = document.getElementById('reserva-section');
-        if (section) section.hidden = true;
-        selectedEventId = null;
-        selectedEventName = null;
+
+        // Deja ver la confirmación un instante y luego cierra el modal solo
+        if (dialog) {
+            window.setTimeout(() => dialog.close(), 1800);
+        }
     });
 }
 
