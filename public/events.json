@@ -1,0 +1,44 @@
+[
+    {
+         
+        "id": 1,
+        "name": "Creamfields chile 2026",
+        "description": "Descripción del evento 1",
+        "date": "2026-01-01",
+        "price": 39990,
+        "status": "SCHEDULED"
+    },
+    {
+        "id": 2,
+        "name": "Lollapalooza chile 2026",
+        "description": "Descripción del evento 2",
+        "date": "2026-02-02",
+        "price": 49990,
+        "status": "COMPLETED"
+    },
+    {
+        "id": 3,
+        "name": "Festival de Viña del Mar 2026",
+        "description": "Descripción del evento 3",
+        "date": "2026-03-03",
+        "price": 29990,
+        "status": "ONGOING"
+    },
+    {
+        "id": 4,
+        "name": "Festival de Jazz 2026",
+        "description": "Descripción del evento 4",
+        "date": "2026-02-04",
+        "price": 19990,
+        "status": "CANCELLED"
+    },
+    {
+        "id": 5,
+        "name": "Festival de Rock 2026",
+        "description": "Descripción del evento 5",
+        "date": "2026-05-05",
+        "price": 59990,
+        "status": "SCHEDULED"
+    }
+    
+]
