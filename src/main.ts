@@ -12,13 +12,44 @@ async function loadEvents(): Promise<void> {
     if (!appContainer) return;
 
     appContainer.innerHTML = `
-        <div>
-            <h1>LumaPass</h1>
-            <p>Bienvenido a LumaPass</p>
-        </div>
-        <div id="events-container">
-            <p class="loading">Cargando eventos...</p>
-        </div>
+        <header class="app-header">
+            <div class="header-top">
+                <div class="brand-badge">
+                    <span class="brand-icon">✦</span>
+                    <span class="brand-text">LUMAPASS</span>
+                </div>
+                <div class="header-live-pill">
+                    <span class="live-pulse"></span>
+                    <span>SEASON 2026 // LIVE</span>
+                </div>
+            </div>
+            
+            <div class="hero-content">
+                <h1 class="hero-title">Pases & Festivales <span class="gradient-text">Urbanos</span></h1>
+                <p class="hero-subtitle">Descubre, reserva y vive las mejores experiencias musicales con accesos oficiales y confirmación inmediata.</p>
+            </div>
+        </header>
+
+        <main class="content-wrapper">
+            <div class="section-headline">
+                <div class="headline-tag">
+                    <span class="tag-line"></span>
+                    <span>CARTELERA DE EVENTOS</span>
+                </div>
+            </div>
+
+            <div id="events-container">
+                <div class="loading-box">
+                    <div class="glass-spinner"></div>
+                    <p class="loading">Cargando eventos oficiales...</p>
+                </div>
+            </div>
+        </main>
+
+        <footer class="app-footer">
+            <p>© 2026 LUMAPASS. Todos los derechos reservados. Street & Electronic Experiences.</p>
+        </footer>
+
         ${generateReservationForm()}
     `;
     const eventsContainer = document.getElementById('events-container');
@@ -30,7 +61,13 @@ async function loadEvents(): Promise<void> {
         const eventsList = await getEvents();
 
         if (eventsList.length === 0) {
-            eventsContainer.innerHTML = '<p>No hay eventos disponibles.</p>';
+            eventsContainer.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">🎟️</span>
+                    <h3>No hay eventos disponibles</h3>
+                    <p>Vuelve a consultar pronto para los nuevos lanzamientos de la temporada.</p>
+                </div>
+            `;
             return;
         }
 
@@ -40,8 +77,11 @@ async function loadEvents(): Promise<void> {
         console.error('Error al cargar eventos:', error);
         eventsContainer.innerHTML = `
         <div class="alerta-error">
-            <p> No fue posible obtener eventos. Por favor, intente nuevamente más tarde. </p>
-            <small>${message}</small>
+            <div class="error-header">
+                <span class="error-icon">⚠️</span>
+                <p>No fue posible obtener eventos</p>
+            </div>
+            <small>${message}. Por favor, intente nuevamente más tarde.</small>
         </div>
         `;
     }
