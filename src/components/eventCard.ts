@@ -1,8 +1,9 @@
 import { EventStatus, type Event } from '../models';
 import { formatPrice, formatDate } from '../utils/format';
 
-// Solo tiene sentido reservar entradas para eventos que aún no terminaron ni se cancelaron.
+// Reservations are only permitted for events that are neither completed nor cancelled.
 const NON_RESERVABLE_STATUSES: readonly EventStatus[] = [EventStatus.COMPLETED, EventStatus.CANCELLED];
+
 
 function generateReservationButton(event: Event): string {
     if (NON_RESERVABLE_STATUSES.includes(event.status)) {
@@ -31,10 +32,10 @@ export function generateEventCard(event: Event): string {
                 <span class="card-tag">#00${event.id}</span>
             </div>
             
-            <div class="card-body">
+            <a href="#/evento/${event.id}" class="card-body card-clickable" title="Ver detalles de ${event.name}">
                 <h2 class="event-title">${event.name}</h2>
                 <p class="event-description">${event.description}</p>
-            </div>
+            </a>
 
             <div class="card-meta">
                 <div class="meta-item">
@@ -52,6 +53,13 @@ export function generateEventCard(event: Event): string {
             </div>
 
             <div class="card-actions">
+                <a href="#/evento/${event.id}" class="btn-ver-detalle">
+                    <span>Ver Detalles & Recinto</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="7" y1="17" x2="17" y2="7"></line>
+                        <polyline points="7 7 17 7 17 17"></polyline>
+                    </svg>
+                </a>
                 ${generateReservationButton(event)}
             </div>
         </article>

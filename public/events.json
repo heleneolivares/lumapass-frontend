@@ -1,68 +1,146 @@
 [
     {
-         
         "id": 1,
-        "name": "Creamfields chile 2026",
-        "description": "Descripción del evento 1",
+        "name": "Creamfields Chile 2026",
+        "description": "El festival de música electrónica más icónico del planeta regresa con múltiples escenarios, lásers de última generación y los DJs internacionales más aclamados del circuito global.",
         "date": "2026-01-01",
         "price": 39990,
-        "status": "SCHEDULED"
+        "status": "SCHEDULED",
+        "venue": "Club Hípico de Santiago",
+        "locationCity": "Santiago, Chile",
+        "category": "Electronic / EDM",
+        "capacity": "45.000 Asistentes",
+        "highlights": [
+            "4 Escenarios Simultáneos",
+            "Zona VIP Sky Lounge & Bar Exclusivo",
+            "Experiencia Audiovisual Inmersiva 360°",
+            "Puntos de Hidratación & Food Trucks Gourmet"
+        ]
     },
     {
         "id": 2,
-        "name": "Lollapalooza chile 2026",
-        "description": "Descripción del evento 2",
+        "name": "Lollapalooza Chile 2026",
+        "description": "Tres días de música en vivo, arte urbano y sustentabilidad con más de 100 artistas de rock, pop, hip-hop y ritmos alternativos en el corazón de Cerrillos.",
         "date": "2026-02-02",
         "price": 49990,
-        "status": "COMPLETED"
+        "status": "COMPLETED",
+        "venue": "Parque Bicentenario de Cerrillos",
+        "locationCity": "Santiago, Chile",
+        "category": "Festival Multi-género",
+        "capacity": "80.000 Asistentes por día",
+        "highlights": [
+            "6 Escenarios Principales",
+            "Kidzapalooza & Aldea Verde",
+            "Activaciones de Marcas & Arte Urbano",
+            "Lolla Lounge & Hospitality Exclusivo"
+        ]
     },
     {
         "id": 3,
         "name": "Festival de Viña del Mar 2026",
-        "description": "Descripción del evento 3",
+        "description": "La fiesta de la canción más prestigiosa de América Latina en la histórica Quinta Vergara, reuniendo estrellas mundiales, comediantes y competencias internacionales.",
         "date": "2026-03-03",
         "price": 29990,
-        "status": "ONGOING"
+        "status": "ONGOING",
+        "venue": "Anfiteatro Quinta Vergara",
+        "locationCity": "Viña del Mar, Chile",
+        "category": "Pop / Latino / Humor",
+        "capacity": "15.000 Asistentes",
+        "highlights": [
+            "Transmisión Internacional en Vivo",
+            "Gaviota de Plata y Oro",
+            "Orquesta Sinfónica en Vivo",
+            "Alfombra Roja & Hospitality VIP"
+        ]
     },
     {
         "id": 4,
-        "name": "Festival de Jazz 2026",
-        "description": "Descripción del evento 4",
+        "name": "Festival de Jazz & Soul 2026",
+        "description": "Noches mágicas de improvisación, blues, soul contemporáneo y jazz fusión bajo las estrellas con maestros del saxo, piano y voces legendarias.",
         "date": "2026-02-04",
         "price": 19990,
-        "status": "CANCELLED"
+        "status": "CANCELLED",
+        "venue": "Parque de las Esculturas",
+        "locationCity": "Providencia, Santiago",
+        "category": "Jazz / Soul / Blues",
+        "capacity": "5.000 Asistentes",
+        "highlights": [
+            "Sesiones Acústicas al Atardecer",
+            "Catas de Vino & Gastronomía de Autor",
+            "Masterclasses con Músicos Invitados",
+            "Espacio Lounge Chillout"
+        ]
     },
     {
         "id": 5,
-        "name": "Festival de Rock 2026",
-        "description": "Descripción del evento 5",
+        "name": "Festival de Rock Metropolitano 2026",
+        "description": "La cumbre del rock nacional e internacional con guitarras electrizantes, bandas consagradas y las nuevas promesas del indie y rock alternativo.",
         "date": "2026-05-05",
         "price": 59990,
-        "status": "SCHEDULED"
+        "status": "SCHEDULED",
+        "venue": "Estadio Nacional",
+        "locationCity": "Ñuñoa, Santiago",
+        "category": "Rock / Alternativo / Indie",
+        "capacity": "50.000 Asistentes",
+        "highlights": [
+            "Escenario Principal 50 metros",
+            "Feria de Vinilos & Merchandising Oficial",
+            "Zona Gastronómica Street Food",
+            "Acceso Preferencial Cancha VIP"
+        ]
     },
     {
         "id": 6,
-        "name": "Festival de Música Electrónica 2026",
-        "description": "Descripción del evento 6",
+        "name": "Festival Underground Electrónica 2026",
+        "description": "Sonidos de vanguardia, techno hipnótico, house y visuales generativas en una atmósfera industrial con los sellos más influyentes de Berlín y Detroit.",
         "date": "2026-06-06",
         "price": 69990,
-        "status": "ONGOING"
+        "status": "ONGOING",
+        "venue": "Espacio Riesco Pavilion A",
+        "locationCity": "Huechuraba, Santiago",
+        "category": "Techno / Underground",
+        "capacity": "12.000 Asistentes",
+        "highlights": [
+            "Sistema de Sonido Funktion-One",
+            "Instalaciones de Arte Lumínico",
+            "Darkroom & Ambient Chill Area",
+            "Fiesta Extendida hasta el Amanecer"
+        ]
     },
     {
         "id": 7,
-        "name": "Festival de Música Clásica 2026",
-        "description": "Descripción del evento 7",
+        "name": "Festival Sinfónico & Clásica 2026",
+        "description": "Grandes obras maestras de la música clásica universal interpretadas por directores de renombre mundial y orquestas filarmónicas de primer nivel.",
         "date": "2026-07-07",
         "price": 79990,
-        "status": "COMPLETED"
+        "status": "COMPLETED",
+        "venue": "Teatro Municipal de Santiago",
+        "locationCity": "Santiago Centro, Chile",
+        "category": "Música Clásica / Orquesta",
+        "capacity": "1.500 Asistentes",
+        "highlights": [
+            "Acústica Teatral de Excelencia",
+            "Programa Impreso de Colección",
+            "Recepción Cocktail de Gala",
+            "Palcos Privados y Platea Premium"
+        ]
     },
     {
         "id": 8,
-        "name": "Festival de Música Latina 2026",
-        "description": "Descripción del evento 8",
+        "name": "Festival de Ritmos Latinos 2026",
+        "description": "Una explosión de ritmo, sabor y energía con los máximos exponentes del reggaetón, trap latino, salsa y bachata en una jornada inolvidable.",
         "date": "2026-08-08",
         "price": 89990,
-        "status": "CANCELLED"
+        "status": "CANCELLED",
+        "venue": "Movistar Arena",
+        "locationCity": "Parque O'Higgins, Santiago",
+        "category": "Urbano / Latino",
+        "capacity": "16.000 Asistentes",
+        "highlights": [
+            "Escenario 360 Grados",
+            "Efectos Pirotécnicos y Criogénicos",
+            "Pase Meet & Greet Exclusivo",
+            "Merch Oficial de los Artistas"
+        ]
     }
-    
 ]

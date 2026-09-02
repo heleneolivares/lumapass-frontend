@@ -1,5 +1,4 @@
-// Definir enum con valores
-
+// Define enum with status values
 export enum EventStatus {
     SCHEDULED = "SCHEDULED",
     COMPLETED = "COMPLETED",
@@ -7,13 +6,18 @@ export enum EventStatus {
     CANCELLED = "CANCELLED"
 }   
 
-// Definir interfaz para el evento
+// Define interface for an event
 export interface Event {
     id: number;
     name: string;
     description: string;
     date: string;
-    /** Monto en pesos chilenos (CLP), sin formato. Usar formatPrice() para mostrarlo. */
+    /** Amount in Chilean Pesos (CLP), unformatted. Use formatPrice() to display it. */
     price: number;
     status: EventStatus;
+    venue?: string;
+    category?: string;
+    highlights?: string[];
+    locationCity?: string;
+    capacity?: string;
 }

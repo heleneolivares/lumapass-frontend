@@ -12,12 +12,12 @@
     --bg-surface: rgba(255, 255, 255, 0.04);
     --bg-surface-hover: rgba(255, 255, 255, 0.08);
     --bg-surface-active: rgba(255, 255, 255, 0.12);
-    --bg-modal: rgba(14, 14, 22, 0.92);
+    --bg-modal: rgba(14, 14, 22, 0.94);
     --bg-input: rgba(255, 255, 255, 0.05);
 
     /* Glass Borders & Highlights */
     --border-glass: rgba(255, 255, 255, 0.1);
-    --border-glass-hover: rgba(255, 255, 255, 0.22);
+    --border-glass-hover: rgba(255, 255, 255, 0.24);
     --border-glass-focus: rgba(0, 240, 255, 0.6);
     --glass-shine: rgba(255, 255, 255, 0.15);
 
@@ -96,7 +96,12 @@ body {
     padding: 0;
 }
 
-/* --- Ambient Glowing Orbs Background ------------------------------------- */
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* --- Ambient Glowing Background Orbs ------------------------------------- */
 body::before,
 body::after {
     content: "";
@@ -160,7 +165,14 @@ body::after {
     min-height: 100dvh;
 }
 
-/* --- Header / Hero Section ----------------------------------------------- */
+#view-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+    width: 100%;
+}
+
+/* --- Header & Hero Section (Catalog View) -------------------------------- */
 .app-header {
     position: relative;
     display: flex;
@@ -204,6 +216,13 @@ body::after {
     border-radius: var(--radius-pill);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+    transition: all var(--transition-fast);
+}
+
+.brand-badge:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--border-glass-hover);
+    transform: translateY(-1px);
 }
 
 .brand-icon {
@@ -332,7 +351,7 @@ body::after {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    gap: 1.4rem;
+    gap: 1.3rem;
     padding: 1.75rem;
     background: var(--grad-glass);
     backdrop-filter: blur(24px);
@@ -345,7 +364,6 @@ body::after {
     isolation: isolate;
 }
 
-/* Ambient glow accent behind card on hover */
 .event-card .card-glass-glow {
     position: absolute;
     top: -50px;
@@ -379,7 +397,6 @@ body::after {
     transform: scale(1.4);
 }
 
-/* Top bar in card */
 .card-top-bar {
     display: flex;
     align-items: center;
@@ -451,11 +468,19 @@ body::after {
     border: 1px solid rgba(244, 63, 94, 0.28);
 }
 
-/* Card Body */
-.card-body {
+/* Card Body Link */
+.card-clickable {
     display: flex;
     flex-direction: column;
     gap: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    border-radius: var(--radius-sm);
+    transition: opacity var(--transition-fast);
+}
+
+.card-clickable:hover .event-title {
+    color: var(--accent-cyan);
 }
 
 .event-title {
@@ -465,12 +490,17 @@ body::after {
     line-height: 1.3;
     letter-spacing: -0.01em;
     color: var(--text-main);
+    transition: color var(--transition-fast);
 }
 
 .event-description {
     color: var(--text-secondary);
     font-size: 0.88rem;
     line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
 }
 
 /* Card Meta Items */
@@ -509,10 +539,39 @@ body::after {
     border: 1px solid rgba(139, 92, 246, 0.3);
 }
 
-/* Card Actions / Buttons */
+/* Card Actions */
 .card-actions {
     display: flex;
     flex-direction: column;
+    gap: 0.6rem;
+}
+
+.btn-ver-detalle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    width: 100%;
+    padding: 0.65rem 1rem;
+    background: rgba(255, 255, 255, 0.04);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-md);
+    font-family: var(--font-display);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.btn-ver-detalle:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #ffffff;
+    border-color: var(--border-glass-hover);
+    transform: translateY(-1px);
 }
 
 .btn-reservar {
@@ -564,7 +623,368 @@ body::after {
     pointer-events: none;
 }
 
-/* --- Reservation Modal Dialog ------------------------------------------- */
+/* ==========================================================================
+   Individual Event Detail View
+   ========================================================================== */
+.event-detail-view {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    animation: fadeIn 0.4s var(--ease-spring);
+}
+
+.detail-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.btn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.6rem 1.25rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-pill);
+    color: var(--text-main);
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    transition: all var(--transition-fast);
+}
+
+.btn-back svg {
+    transition: transform var(--transition-fast);
+}
+
+.btn-back:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: var(--accent-cyan);
+    color: #ffffff;
+    box-shadow: 0 0 16px rgba(0, 240, 255, 0.25);
+    transform: translateX(-3px);
+}
+
+.btn-back:hover svg {
+    transform: translateX(-3px);
+}
+
+.detail-pass-tag {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--text-muted);
+    padding: 0.4rem 0.85rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: var(--radius-pill);
+}
+
+/* Detail Hero Header */
+.detail-hero {
+    position: relative;
+    padding: 2.75rem 2.25rem;
+    background: var(--grad-glass);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-glass);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.detail-hero-glow {
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 280px;
+    height: 280px;
+    background: radial-gradient(circle, rgba(139, 92, 246, 0.25), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.detail-header-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+}
+
+.category-pill {
+    display: inline-block;
+    padding: 0.3rem 0.85rem;
+    background: rgba(139, 92, 246, 0.12);
+    border: 1px solid rgba(139, 92, 246, 0.3);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #d8b4fe;
+}
+
+.detail-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw + 0.5rem, 3.25rem);
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text-main);
+}
+
+.detail-description {
+    font-size: 1.05rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    max-width: 52rem;
+}
+
+/* Detail Content Layout (Grid) */
+.detail-content-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+}
+
+@media (min-width: 56rem) {
+    .detail-content-grid {
+        grid-template-columns: 1fr 22rem;
+        align-items: start;
+    }
+}
+
+.detail-main-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.detail-glass-section {
+    padding: 2rem;
+    background: var(--grad-glass);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border: 1px solid var(--border-glass);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-glass);
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.section-title {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: var(--font-display);
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text-main);
+}
+
+.section-icon {
+    font-size: 1.1rem;
+    color: var(--accent-cyan);
+}
+
+/* Specs Grid */
+.specs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+}
+
+.spec-card {
+    padding: 1.1rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: var(--radius-md);
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    transition: all var(--transition-fast);
+}
+
+.spec-card:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: rgba(255, 255, 255, 0.12);
+}
+
+.spec-label {
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+}
+
+.spec-value {
+    font-size: 0.98rem;
+    font-weight: 600;
+    color: var(--text-main);
+}
+
+/* Highlights List */
+.highlights-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+}
+
+.highlight-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+}
+
+.highlight-check {
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: rgba(0, 240, 255, 0.12);
+    border: 1px solid rgba(0, 240, 255, 0.3);
+    color: var(--accent-cyan);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+/* Detail Sidebar / Booking Card */
+.detail-sidebar-col {
+    position: relative;
+}
+
+@media (min-width: 56rem) {
+    .detail-sidebar-col {
+        position: sticky;
+        top: 2rem;
+    }
+}
+
+.booking-glass-card {
+    position: relative;
+    padding: 2.25rem 1.75rem;
+    background: var(--bg-modal);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid var(--border-glass-hover);
+    border-radius: var(--radius-xl);
+    box-shadow: 0 20px 50px 0 rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 240, 255, 0.15);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    overflow: hidden;
+}
+
+.booking-glow {
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 160px;
+    height: 160px;
+    background: radial-gradient(circle, rgba(0, 240, 255, 0.2), transparent 70%);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.booking-badge {
+    align-self: flex-start;
+    font-family: var(--font-display);
+    font-size: 0.68rem;
+    font-weight: 700;
+    letter-spacing: 0.15em;
+    color: var(--accent-cyan);
+    padding: 0.25rem 0.75rem;
+    background: rgba(0, 240, 255, 0.08);
+    border: 1px solid rgba(0, 240, 255, 0.25);
+    border-radius: var(--radius-pill);
+}
+
+.booking-price-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.price-prefix {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+}
+
+.price-display {
+    font-family: var(--font-display);
+    font-size: 2.25rem;
+    font-weight: 700;
+    color: #ffffff;
+    letter-spacing: -0.02em;
+    background: linear-gradient(120deg, #ffffff 40%, var(--accent-cyan));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.price-tax {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.booking-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.btn-detail-action {
+    padding: 1.05rem 1.6rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+}
+
+.booking-guarantees {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.guarantee-item {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+.guarantee-item svg {
+    color: var(--accent-cyan);
+    flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Reservation Modal Dialog
+   ========================================================================== */
 dialog.glass-modal {
     position: fixed;
     inset: 0;
@@ -906,6 +1326,15 @@ dialog.glass-modal::backdrop {
     .app-header {
         padding: 1.5rem 1.25rem;
         border-radius: var(--radius-lg);
+    }
+
+    .detail-hero {
+        padding: 1.75rem 1.25rem;
+        border-radius: var(--radius-lg);
+    }
+
+    .detail-glass-section {
+        padding: 1.5rem 1.25rem;
     }
 
     .modal-card {

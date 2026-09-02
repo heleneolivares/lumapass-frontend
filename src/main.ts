@@ -1,5 +1,6 @@
-import { getEvents } from './services/event.service';
+import { getEvents, getEventById } from './services/event.service';
 import { generateEventCard } from './components/eventCard';
+import { generateEventDetail } from './components/eventDetail';
 import { generateReservationForm } from './components/reservationForm';
 import { TicketStatus, type Ticket } from './models';
 
@@ -8,16 +9,38 @@ const appContainer = document.getElementById('app');
 let selectedEventId: number | null = null;
 let selectedEventName: string | null = null;
 
-async function loadEvents(): Promise<void> {
+/**
+ * Initializes the base layout structure and mounts permanent app shell elements.
+ */
+function initAppShell(): void {
     if (!appContainer) return;
-
     appContainer.innerHTML = `
+        <div id="view-container"></div>
+        <footer class="app-footer">
+            <p>© 2026 LUMAPASS. All rights reserved. Official Passes & Urban Experiences.</p>
+        </footer>
+        ${generateReservationForm()}
+    `;
+    setupReservationForm();
+    setupGlobalReservationDelegation();
+}
+
+/**
+ * Renders the main catalog view with all available events.
+ */
+async function renderCatalogPage(): Promise<void> {
+    const viewContainer = document.getElementById('view-container');
+    if (!viewContainer) return;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    viewContainer.innerHTML = `
         <header class="app-header">
             <div class="header-top">
-                <div class="brand-badge">
+                <a href="#/" class="brand-badge brand-link" title="LumaPass Home">
                     <span class="brand-icon">✦</span>
                     <span class="brand-text">LUMAPASS</span>
-                </div>
+                </a>
                 <div class="header-live-pill">
                     <span class="live-pulse"></span>
                     <span>SEASON 2026 // LIVE</span>
@@ -45,17 +68,10 @@ async function loadEvents(): Promise<void> {
                 </div>
             </div>
         </main>
-
-        <footer class="app-footer">
-            <p>© 2026 LUMAPASS. Todos los derechos reservados. Street & Electronic Experiences.</p>
-        </footer>
-
-        ${generateReservationForm()}
     `;
+
     const eventsContainer = document.getElementById('events-container');
     if (!eventsContainer) return;
-
-    setupReservationForm();
 
     try {
         const eventsList = await getEvents();
@@ -73,24 +89,101 @@ async function loadEvents(): Promise<void> {
 
         eventsContainer.innerHTML = eventsList.map(generateEventCard).join('');
     } catch (error) {
-        const message = error instanceof Error ? error.message : 'Error desconocido';
-        console.error('Error al cargar eventos:', error);
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        console.error('Error loading events:', error);
         eventsContainer.innerHTML = `
-        <div class="alerta-error">
-            <div class="error-header">
-                <span class="error-icon">⚠️</span>
-                <p>No fue posible obtener eventos</p>
+            <div class="alerta-error">
+                <div class="error-header">
+                    <span class="error-icon">⚠️</span>
+                    <p>No fue posible obtener eventos</p>
+                </div>
+                <small>${message}. Por favor, intente nuevamente más tarde.</small>
             </div>
-            <small>${message}. Por favor, intente nuevamente más tarde.</small>
-        </div>
         `;
     }
+}
 
-    // Delegación: las tarjetas se re-renderizan, así que escuchamos en el contenedor padre
-    eventsContainer.addEventListener('click', (domEvent: MouseEvent) => {
+/**
+ * Renders the detailed view for an individual event.
+ */
+async function renderEventDetailPage(eventId: number): Promise<void> {
+    const viewContainer = document.getElementById('view-container');
+    if (!viewContainer) return;
+
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    viewContainer.innerHTML = `
+        <div class="loading-box">
+            <div class="glass-spinner"></div>
+            <p class="loading">Cargando información del evento...</p>
+        </div>
+    `;
+
+    try {
+        const event = await getEventById(eventId);
+
+        if (!event) {
+            viewContainer.innerHTML = `
+                <div class="empty-state">
+                    <span class="empty-icon">🔍</span>
+                    <h3>Evento no encontrado</h3>
+                    <p>El evento que estás buscando no existe o fue removido de la cartelera.</p>
+                    <a href="#/" class="btn-back" style="margin-top: 1.5rem;">
+                        <span>← Volver a la cartelera</span>
+                    </a>
+                </div>
+            `;
+            return;
+        }
+
+        viewContainer.innerHTML = generateEventDetail(event);
+    } catch (error) {
+        const message = error instanceof Error ? error.message : 'Unknown error';
+        console.error('Error loading event detail:', error);
+        viewContainer.innerHTML = `
+            <div class="alerta-error">
+                <div class="error-header">
+                    <span class="error-icon">⚠️</span>
+                    <p>Error al cargar el evento</p>
+                </div>
+                <small>${message}. Por favor, regresa a la cartelera principal.</small>
+                <a href="#/" class="btn-back" style="margin-top: 1rem; align-self: flex-start;">
+                    <span>← Volver a la cartelera</span>
+                </a>
+            </div>
+        `;
+    }
+}
+
+/**
+ * Hash-based client-side router for SPA navigation.
+ */
+function handleRoute(): void {
+    const hash = window.location.hash.trim();
+    const eventMatch = hash.match(/^#\/evento\/(\d+)$/) || hash.match(/^#\/event\/(\d+)$/);
+
+    if (eventMatch) {
+        const eventId = parseInt(eventMatch[1], 10);
+        renderEventDetailPage(eventId);
+    } else {
+        renderCatalogPage();
+    }
+}
+
+/**
+ * Configures global event delegation for ticket reservation buttons across all views.
+ */
+function setupGlobalReservationDelegation(): void {
+    if (!appContainer) return;
+
+    appContainer.addEventListener('click', (domEvent: MouseEvent) => {
         const target = domEvent.target as HTMLElement;
         const button = target.closest('.btn-reservar') as HTMLButtonElement | null;
         if (!button || button.disabled) return;
+
+        // Prevent click from triggering unintended parent anchor navigation
+        domEvent.preventDefault();
+        domEvent.stopPropagation();
 
         const eventId = button.dataset.eventId;
         const eventName = button.dataset.eventName;
@@ -112,6 +205,9 @@ async function loadEvents(): Promise<void> {
     });
 }
 
+/**
+ * Sets up listeners and validation logic for the reservation modal form.
+ */
 function setupReservationForm(): void {
     const reservationForm = document.getElementById('reserva-form') as HTMLFormElement | null;
     const dialog = document.getElementById('reserva-section') as HTMLDialogElement | null;
@@ -120,6 +216,15 @@ function setupReservationForm(): void {
 
     if (closeButton && dialog) {
         closeButton.addEventListener('click', () => dialog.close());
+    }
+
+    // Allow closing modal when clicking directly on the backdrop area
+    if (dialog) {
+        dialog.addEventListener('click', (event: MouseEvent) => {
+            if (event.target === dialog) {
+                dialog.close();
+            }
+        });
     }
 
     reservationForm.addEventListener('submit', (submitEvent: SubmitEvent) => {
@@ -153,7 +258,7 @@ function setupReservationForm(): void {
             status: TicketStatus.RESERVED,
         };
 
-        console.log('Reserva creada:', ticket);
+        console.log('Reservation created:', ticket);
 
         const confirmBlock = document.getElementById('reserva-confirmacion');
         if (confirmBlock) {
@@ -162,11 +267,17 @@ function setupReservationForm(): void {
 
         reservationForm.reset();
 
-        // Deja ver la confirmación un instante y luego cierra el modal solo
+        // Display the confirmation message briefly before auto-closing modal
         if (dialog) {
             window.setTimeout(() => dialog.close(), 1800);
         }
     });
 }
 
-document.addEventListener('DOMContentLoaded', loadEvents);
+function init(): void {
+    initAppShell();
+    handleRoute();
+    window.addEventListener('hashchange', handleRoute);
+}
+
+document.addEventListener('DOMContentLoaded', init);
