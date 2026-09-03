@@ -18,7 +18,7 @@ export function generateReservationForm(): string {
                     <div class="form-group">
                         <label for="txt-nombre" class="form-label">Nombre del asistente</label>
                         <div class="input-wrapper">
-                            <input type="text" id="txt-nombre" placeholder="Ej. Alex Mercer" autocomplete="name" />
+                            <input type="text" id="txt-nombre" placeholder="Ej. Jhon Doe" autocomplete="name" />
                         </div>
                     </div>
 

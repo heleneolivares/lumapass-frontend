@@ -1,11 +1,9 @@
 import { type Event } from '../models';
 
-const EVENTS_BASE_URL = 'http://localhost:8080/api/v1/events';
+const EVENTS_BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/events`;
 
 /**
- * Fetches the complete list of events.
- * Currently returns mock data; when a real API is connected, this is the only
- * place that changes (fetch + DTO-to-Event mapping) — consumer components remain untouched.
+ * Fetches the complete list of events from the LumaPass backend.
  */
 export async function getEvents(): Promise<Event[]> {
     const response = await fetch(EVENTS_BASE_URL);
@@ -17,6 +15,7 @@ export async function getEvents(): Promise<Event[]> {
 
 /**
  * Fetches an individual event by its unique identifier.
+ * Returns null when the event does not exist (HTTP 404).
  */
 export async function getEventById(id: string): Promise<Event | null> {
     const response = await fetch(`${EVENTS_BASE_URL}/${id}`);
@@ -24,9 +23,7 @@ export async function getEventById(id: string): Promise<Event | null> {
         return null;
     }
     if (!response.ok) {
-        throw new Error(`Error fetching event${id}: ${response.status}`);
+        throw new Error(`Error fetching event ${id}: ${response.status}`);
     }
     return (await response.json()) as Event;
 }
-
-

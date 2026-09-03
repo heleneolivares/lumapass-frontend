@@ -1,6 +1,6 @@
 import { type Ticket } from '../models';
 
-const EVENTS_BASE_URL = 'http://localhost:8080/api/v1/events';
+const EVENTS_BASE_URL = `${import.meta.env.VITE_API_BASE_URL}/events`;
 
 /**
  * Reserves tickets for a given event by sending the reservation to the backend.
