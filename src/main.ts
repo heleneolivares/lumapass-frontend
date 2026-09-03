@@ -1,12 +1,12 @@
 import { getEvents, getEventById } from './services/event.service';
+import { reserveTicket } from './services/ticket.service';
 import { generateEventCard } from './components/eventCard';
 import { generateEventDetail } from './components/eventDetail';
 import { generateReservationForm } from './components/reservationForm';
-import { TicketStatus, type Ticket } from './models';
 
 const appContainer = document.getElementById('app');
 
-let selectedEventId: number | null = null;
+let selectedEventId: string | null = null;
 let selectedEventName: string | null = null;
 
 /**
@@ -106,7 +106,7 @@ async function renderCatalogPage(): Promise<void> {
 /**
  * Renders the detailed view for an individual event.
  */
-async function renderEventDetailPage(eventId: number): Promise<void> {
+async function renderEventDetailPage(eventId: string): Promise<void> {
     const viewContainer = document.getElementById('view-container');
     if (!viewContainer) return;
 
@@ -160,10 +160,10 @@ async function renderEventDetailPage(eventId: number): Promise<void> {
  */
 function handleRoute(): void {
     const hash = window.location.hash.trim();
-    const eventMatch = hash.match(/^#\/evento\/(\d+)$/) || hash.match(/^#\/event\/(\d+)$/);
+    const eventMatch = hash.match(/^#\/evento\/([^/]+)$/) || hash.match(/^#\/event\/([^/]+)$/);
 
     if (eventMatch) {
-        const eventId = parseInt(eventMatch[1], 10);
+        const eventId = eventMatch[1];
         renderEventDetailPage(eventId);
     } else {
         renderCatalogPage();
@@ -189,7 +189,7 @@ function setupGlobalReservationDelegation(): void {
         const eventName = button.dataset.eventName;
         if (!eventId || !eventName) return;
 
-        selectedEventId = Number(eventId);
+        selectedEventId = eventId;
         selectedEventName = eventName;
 
         const section = document.getElementById('reserva-section') as HTMLDialogElement | null;
@@ -227,12 +227,14 @@ function setupReservationForm(): void {
         });
     }
 
-    reservationForm.addEventListener('submit', (submitEvent: SubmitEvent) => {
+    reservationForm.addEventListener('submit', async (submitEvent: SubmitEvent) => {
         submitEvent.preventDefault();
 
         const nameInput = document.getElementById('txt-nombre') as HTMLInputElement | null;
         const quantityInput = document.getElementById('txt-cantidad') as HTMLInputElement | null;
         const errorBlock = document.getElementById('bloque-error') as HTMLElement | null;
+        const confirmBlock = document.getElementById('reserva-confirmacion');
+        const submitButton = reservationForm.querySelector('.btn-confirmar') as HTMLButtonElement | null;
         if (!nameInput || !quantityInput) return;
 
         const nameValue = nameInput.value.trim();
@@ -249,27 +251,29 @@ function setupReservationForm(): void {
         }
 
         if (errorBlock) errorBlock.textContent = '';
+        if (confirmBlock) confirmBlock.textContent = '';
+        if (submitButton) submitButton.disabled = true;
 
-        const ticket: Ticket = {
-            id: Date.now(),
-            eventId: selectedEventId,
-            attendeeName: nameValue,
-            quantity: quantityValue,
-            status: TicketStatus.RESERVED,
-        };
+        try {
+            await reserveTicket(selectedEventId, nameValue, quantityValue);
 
-        console.log('Reservation created:', ticket);
+            if (confirmBlock) {
+                confirmBlock.textContent = `¡Reserva confirmada para ${nameValue}! (${quantityValue} entrada(s) para ${selectedEventName}).`;
+            }
 
-        const confirmBlock = document.getElementById('reserva-confirmacion');
-        if (confirmBlock) {
-            confirmBlock.textContent = `¡Reserva confirmada para ${nameValue}! (${quantityValue} entrada(s) para ${selectedEventName}).`;
-        }
+            reservationForm.reset();
 
-        reservationForm.reset();
+            // Refresh the current view so the updated available capacity is reflected
+            handleRoute();
 
-        // Display the confirmation message briefly before auto-closing modal
-        if (dialog) {
-            window.setTimeout(() => dialog.close(), 1800);
+            if (dialog) {
+                window.setTimeout(() => dialog.close(), 1800);
+            }
+        } catch (error) {
+            const message = error instanceof Error ? error.message : 'No fue posible completar la reserva.';
+            if (errorBlock) errorBlock.textContent = message;
+        } finally {
+            if (submitButton) submitButton.disabled = false;
         }
     });
 }

@@ -36,7 +36,7 @@ export function generateEventDetail(event: Event): string {
                     </svg>
                     <span>Volver a la cartelera</span>
                 </a>
-                <span class="detail-pass-tag">PASS ID: #LP-00${event.id}</span>
+                <span class="detail-pass-tag">PASS ID: #LP-${event.id.slice(0, 8).toUpperCase()}</span>
             </nav>
 
             <header class="detail-hero">
@@ -76,8 +76,8 @@ export function generateEventDetail(event: Event): string {
                                 <div class="spec-value">${event.locationCity ?? 'Santiago, Chile'}</div>
                             </div>
                             <div class="spec-card">
-                                <div class="spec-label">Aforo Estimado</div>
-                                <div class="spec-value">${event.capacity ?? 'Capacidad Limitada'}</div>
+                                <div class="spec-label">Aforo Disponible</div>
+                                <div class="spec-value">${event.availableCapacity !== undefined ? `${event.availableCapacity} cupos` : 'Capacidad Limitada'}</div>
                             </div>
                         </div>
                     </section>
@@ -89,8 +89,8 @@ export function generateEventDetail(event: Event): string {
                         </h2>
                         <ul class="highlights-list">
                             ${highlights
-                                .map(
-                                    (highlight) => `
+            .map(
+                (highlight) => `
                                 <li class="highlight-item">
                                     <div class="highlight-check">
                                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -100,8 +100,8 @@ export function generateEventDetail(event: Event): string {
                                     <span>${highlight}</span>
                                 </li>
                             `
-                                )
-                                .join('')}
+            )
+            .join('')}
                         </ul>
                     </section>
                 </div>

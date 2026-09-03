@@ -6,8 +6,8 @@ export enum TicketStatus {
 }
 
 export interface Ticket {
-    id: number;
-    eventId: number;
+    id: string;
+    eventId: string;
     attendeeName: string;
     quantity: number;
     status: TicketStatus;

@@ -29,7 +29,7 @@ export function generateEventCard(event: Event): string {
                     <span class="status-dot"></span>
                     ${event.status}
                 </span>
-                <span class="card-tag">#00${event.id}</span>
+                <span class="card-tag">#${event.id.slice(0, 8).toUpperCase()}</span>
             </div>
             
             <a href="#/evento/${event.id}" class="card-body card-clickable" title="Ver detalles de ${event.name}">

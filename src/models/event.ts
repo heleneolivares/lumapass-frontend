@@ -4,11 +4,11 @@ export enum EventStatus {
     COMPLETED = "COMPLETED",
     ONGOING = "ONGOING",
     CANCELLED = "CANCELLED"
-}   
+}
 
 // Define interface for an event
 export interface Event {
-    id: number;
+    id: string;
     name: string;
     description: string;
     date: string;
@@ -19,5 +19,5 @@ export interface Event {
     category?: string;
     highlights?: string[];
     locationCity?: string;
-    capacity?: string;
+    availableCapacity?: number;
 }
